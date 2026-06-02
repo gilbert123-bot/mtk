@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Quiz Matematika Kelas 1 SD</title>
+
+  <style>
+
+    body{
+      font-family: Arial, sans-serif;
+      background: #f0f8ff;
+      padding: 20px;
+    }
+
+    .container{
+      max-width: 700px;
+      margin: auto;
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    h1{
+      text-align: center;
+      color: #2196f3;
+      margin-bottom: 25px;
+    }
+
+    .question{
+      margin-bottom: 25px;
+      padding: 15px;
+      background: #f9f9f9;
+      border-radius: 10px;
+    }
+
+    .question p{
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    label{
+      display: block;
+      margin: 8px 0;
+      padding: 8px;
+      background: #eeeeee;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    label:hover{
+      background: #d6ecff;
+    }
+
+    button{
+      width: 100%;
+      padding: 15px;
+      font-size: 18px;
+      background: #2196f3;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    button:hover{
+      background: #1976d2;
+    }
+
+    #hasil{
+      text-align: center;
+      margin-top: 25px;
+      font-size: 28px;
+      font-weight: bold;
+      color: green;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>Quiz Matematika Kelas 1 SD</h1>
+
+  <form id="quizForm"></form>
+
+  <button onclick="cekNilai()">Submit Jawaban</button>
+
+  <div id="hasil"></div>
+
+</div>
+
+<script>
+
+const soal = [
+
+  {
+    tanya: "1 + 2 = ?",
+    opsi: ["2","3","4","5"],
+    benar: "3"
+  },
+
+  {
+    tanya: "5 - 2 = ?",
+    opsi: ["1","2","3","4"],
+    benar: "3"
+  },
+
+  {
+    tanya: "4 + 3 = ?",
+    opsi: ["5","6","7","8"],
+    benar: "7"
+  },
+
+  {
+    tanya: "8 - 5 = ?",
+    opsi: ["2","3","4","5"],
+    benar: "3"
+  },
+
+  {
+    tanya: "6 + 1 = ?",
+    opsi: ["5","6","7","8"],
+    benar: "7"
+  },
+
+  {
+    tanya: "9 - 4 = ?",
+    opsi: ["4","5","6","7"],
+    benar: "5"
+  },
+
+  {
+    tanya: "2 + 5 = ?",
+    opsi: ["6","7","8","9"],
+    benar: "7"
+  },
+
+  {
+    tanya: "7 - 3 = ?",
+    opsi: ["3","4","5","6"],
+    benar: "4"
+  },
+
+  {
+    tanya: "3 + 6 = ?",
+    opsi: ["7","8","9","10"],
+    benar: "9"
+  },
+
+  {
+    tanya: "10 - 6 = ?",
+    opsi: ["2","3","4","5"],
+    benar: "4"
+  },
+
+  {
+    tanya: "5 + 5 = ?",
+    opsi: ["8","9","10","11"],
+    benar: "10"
+  },
+
+  {
+    tanya: "9 - 2 = ?",
+    opsi: ["6","7","8","9"],
+    benar: "7"
+  },
+
+  {
+    tanya: "1 + 7 = ?",
+    opsi: ["6","7","8","9"],
+    benar: "8"
+  },
+
+  {
+    tanya: "6 - 4 = ?",
+    opsi: ["1","2","3","4"],
+    benar: "2"
+  },
+
+  {
+    tanya: "2 + 6 = ?",
+    opsi: ["6","7","8","9"],
+    benar: "8"
+  },
+
+  {
+    tanya: "8 - 1 = ?",
+    opsi: ["5","6","7","8"],
+    benar: "7"
+  },
+
+  {
+    tanya: "4 + 4 = ?",
+    opsi: ["6","7","8","9"],
+    benar: "8"
+  },
+
+  {
+    tanya: "7 - 5 = ?",
+    opsi: ["1","2","3","4"],
+    benar: "2"
+  },
+
+  {
+    tanya: "3 + 5 = ?",
+    opsi: ["6","7","8","9"],
+    benar: "8"
+  },
+
+  {
+    tanya: "10 - 3 = ?",
+    opsi: ["5","6","7","8"],
+    benar: "7"
+  }
+
+];
+
+const form = document.getElementById("quizForm");
+
+soal.forEach((s, index) => {
+
+  let html = `
+    <div class="question">
+      <p>${s.tanya}</p>
+  `;
+
+  s.opsi.forEach((opsi) => {
+
+    html += `
+      <label>
+        <input type="radio" name="q${index}" value="${opsi}">
+        ${opsi}
+      </label>
+    `;
+
+  });
+
+  html += `</div>`;
+
+  form.innerHTML += html;
+
+});
+
+function cekNilai(){
+
+  let score = 0;
+
+  soal.forEach((s, index) => {
+
+    let jawaban =
+      document.querySelector('input[name="q'+index+'"]:checked');
+
+    if(jawaban && jawaban.value === s.benar){
+      score++;
+    }
+
+  });
+
+  document.getElementById("hasil").innerHTML =
+    "Score Kamu : " + score + " / 20";
+
+}
+
+</script>
+
+</body>
+</html>
